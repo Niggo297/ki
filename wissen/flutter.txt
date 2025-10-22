@@ -1,0 +1,240 @@
+Flutter Lern-KI Wissensbasis
+
+============================================================
+1. Einführung in Flutter
+============================================================
+- Flutter ist ein Open-Source UI-Framework von Google für plattformübergreifende Apps (Mobile, Web, Desktop).
+- Programmiersprache: Dart.
+- Vorteile:
+  - Single Codebase für alle Plattformen
+  - Native Performance
+  - Hot Reload für schnelles Prototyping
+  - Umfangreiche Widgets für UI und Interaktionen
+- Architektur:
+  - Alles ist ein Widget.
+  - Widgets können verschachtelt werden.
+  - Trennung von UI und Logik empfohlen (MVVM, Provider, Bloc).
+
+============================================================
+2. Dart Grundlagen
+============================================================
+- Dart ist typisiert, objektorientiert, unterstützt async/await, Futures und Streams.
+- Variablen:
+  - var, final, const
+  - Datentypen: int, double, String, bool, List, Map, Set
+- Funktionen:
+  - Funktionssyntax: Rückgabewert + Parameter
+  - Arrow-Funktionen für kurze Funktionen
+  - Async-Funktionen: `Future<void>`, `async/await`
+- Klassen & Objekte:
+  - Konstruktoren, Named Constructors
+  - Getter & Setter
+  - Vererbung, Interfaces, Mixins
+- Kontrollstrukturen:
+  - if/else, switch/case, for, while, do-while, forEach
+- Exception Handling:
+  - try/catch/finally
+  - Eigene Exceptions definieren
+
+============================================================
+3. Widgets
+============================================================
+- Alles ist ein Widget.
+- Widget-Typen:
+  - StatelessWidget: unveränderlich
+  - StatefulWidget: dynamisch, besitzt internen State
+- Häufige Widgets:
+  - Text, Image, Icon, Button, ElevatedButton, TextButton, IconButton
+  - Container, Column, Row, Stack, Center, Align, Padding
+  - Scaffold, AppBar, Drawer, BottomNavigationBar
+  - ListView, GridView, SingleChildScrollView
+  - Expanded, Flexible
+  - TextField, Form, Checkbox, Radio, Switch
+  - Card, ListTile, Divider, Tooltip
+- Widget Lifecycle:
+  - initState(), build(), didChangeDependencies(), setState(), dispose()
+
+============================================================
+4. Layout & Design
+============================================================
+- Column / Row: vertikale/horizontale Anordnung
+- Expanded / Flexible: Platzverteilung
+- Stack: Überlagerung von Widgets
+- Padding / Margin: Innen-/Außenabstände
+- Container: Größe, Farbe, Border, Schatten, Decoration
+- MediaQuery: Bildschirmgröße für Responsive Design
+- LayoutBuilder: adaptive Layouts
+- Themes:
+  - ThemeData für globales Styling
+  - Light/Dark Mode Unterstützung
+- Responsive Design:
+  - Flexible Widgets, MediaQuery, LayoutBuilder, FittedBox
+  - Orientierung ändern (Portrait/Landscape)
+
+============================================================
+5. Navigation
+============================================================
+- Navigator für Seitenwechsel
+  - Navigator.push(), Navigator.pop()
+  - Navigator.pushReplacement()
+- Named Routes für größere Apps
+- Drawer, BottomNavigationBar für einfache Navigation
+- TabBar / TabBarView
+- Deep Linking / URL Routing
+- Navigator 2.0 für komplexe Routingszenarien
+
+============================================================
+6. State Management
+============================================================
+- Lokaler State: setState()
+- Globaler State:
+  - Provider / Riverpod: leichtgewichtig, einfach zu integrieren
+  - Bloc / Cubit: skalierbar, für komplexe Apps
+  - MobX: reaktive State-Updates
+- Unterschiede: Widget-intern vs App-weites State Management
+- Best Practices:
+  - Logik von UI trennen
+  - State Management früh planen
+  - Reduzierung von Redundanz
+
+============================================================
+7. Asynchronität & Netzwerk
+============================================================
+- Future / async / await für asynchrone Operationen
+- Streams für Echtzeit-Daten
+- HTTP Requests:
+  - http / dio Package
+  - JSON parsing mit `dart:convert`
+  - Fehlerbehandlung: try/catch, Timeout
+- WebSockets für bidirektionale Kommunikation
+- Hintergrundoperationen: Isolates, compute()
+
+============================================================
+8. Daten & Storage
+============================================================
+- SharedPreferences: Key-Value Speicher
+- Hive: schnelle NoSQL-Lösung
+- SQLite / Drift: relationale Datenbanken
+- Secure Storage: sensible Daten verschlüsselt speichern
+- Dateien lesen/schreiben: dart:io
+- State-Persistenz über State Management (Provider/HydratedBloc)
+
+============================================================
+9. Packages & Plugins
+============================================================
+- pub.dev: zentrale Flutter-Pakete
+- Häufig genutzte Packages:
+  - Provider, Riverpod, Bloc, MobX → State Management
+  - http, dio → Netzwerk
+  - url_launcher → externe Links öffnen
+  - camera, image_picker → Kamera/Medienzugriff
+  - flutter_local_notifications → Push Notifications
+  - flutter_secure_storage → sichere Daten
+  - firebase_core, firebase_auth, cloud_firestore → Firebase Integration
+- Installation: `flutter pub add package_name`
+
+============================================================
+10. Animations & UI-Effekte
+============================================================
+- Implicit Animations: AnimatedContainer, AnimatedOpacity, AnimatedCrossFade
+- Explicit Animations: AnimationController, Tween, CurvedAnimation
+- Hero-Animationen: Übergang zwischen Screens
+- Lottie: fertige Animationen einbinden
+- Gesten: GestureDetector, InkWell, Draggable, Dismissible
+
+============================================================
+11. Testing
+============================================================
+- Unit Tests für einzelne Funktionen
+- Widget Tests für UI-Komponenten
+- Integration Tests für komplette App
+- Tools: flutter_test, integration_test, mocktail, Mockito
+- Best Practices: Coverage prüfen, automatisierte Tests einrichten
+
+============================================================
+12. Performance & Optimierung
+============================================================
+- const Widgets verwenden, wo möglich
+- Lazy Loading für Listen (ListView.builder)
+- Bildkomprimierung & Caching
+- Vermeidung unnötiger Rebuilds
+- Profiling mit DevTools
+
+============================================================
+13. Deployment
+============================================================
+- Flutter Build für Android: `flutter build apk` / `flutter build appbundle`
+- Flutter Build für iOS: `flutter build ios`
+- Web Deployment: `flutter build web` → Inhalte auf Server laden
+- Desktop Deployment: Windows, MacOS, Linux möglich
+
+============================================================
+14. Fehler & Best Practices
+============================================================
+- Widgets modular aufbauen, wiederverwendbar gestalten
+- Logik von UI trennen (MVVM, Provider, Bloc)
+- Fehler und Exceptions immer behandeln
+- Performance optimieren: const Widgets, Lazy Loading, Profiling
+- Responsive Design beachten: MediaQuery, LayoutBuilder
+- Sauber kommentieren und strukturieren
+- State Management früh planen
+
+============================================================
+15. Beispiele & Mini-Tutorials
+============================================================
+- Ein einfaches StatefulWidget:
+class Counter extends StatefulWidget {
+@override
+_CounterState createState() => _CounterState();
+}
+class _CounterState extends State<Counter> {
+int _count = 0;
+@override
+Widget build(BuildContext context) {
+return Column(
+children: [
+Text('Count: $_count'),
+ElevatedButton(
+onPressed: () { setState(() { _count++; }); },
+child: Text('Increment'),
+),
+],
+);
+}
+}
+
+diff
+
+- Einfache Navigation:
+Navigator.push(context, MaterialPageRoute(builder: (_) => NextPage()));
+
+diff
+
+- Async HTTP Request:
+Future<void> fetchData() async {
+final response = await http.get(Uri.parse('https://example.com'));
+if (response.statusCode == 200) {
+final data = jsonDecode(response.body);
+}
+}
+
+diff
+
+- Theme Beispiel:
+ThemeData(
+primarySwatch: Colors.blue,
+brightness: Brightness.light,
+)
+
+markdown
+Code kopieren
+
+============================================================
+16. Tipps & Tricks
+============================================================
+- Hot Reload konsequent nutzen
+- DevTools: Performance, Widget-Tree, Netzwerk debuggen
+- Packages gezielt einsetzen, unnötige vermeiden
+- Themes zentral definieren
+- State Management sauber planen
+- Häufige Fehler: vergessene setState(), falsche Navigation, Overflows bei Widgets
